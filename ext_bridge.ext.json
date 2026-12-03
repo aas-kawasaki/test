@@ -591,6 +591,9 @@
 				"sip:spanNumber": {
 					"$ref": "#/definitions/stringOrNil"
 				},
+				"sip:componentNumber": {
+					"$ref": "#/definitions/stringOrNil"
+				},
 				"sip:number": {
 					"$ref": "#/definitions/stringOrNil"
 				},
@@ -602,6 +605,350 @@
 				"sip:photo"
 			]
 		},
+		"sip:ConditionPhoto": {
+			"type": "object",
+			"properties": {
+				"sip:temporalAttribute": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:TimeType"
+					}
+				},
+				"sip:attribute": {
+					"type": "array",
+					"items": {
+						"anyOf": [
+							{
+								"$ref": "#/definitions/sip:StringAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:CodeAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:IntegerAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:DoubleAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:BooleanAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:UriAttribute"
+							}
+						]
+					}
+				},
+				"sip:definition": {
+					"$ref": "#/definitions/identifier"
+				},
+				"sip:resource": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:Resource"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:Resource"
+						}
+					]
+				},
+				"sip:photo": {
+					"anyOf": [
+						{
+							"$ref": "#/definitions/sip:Photo"
+						},
+						{
+							"type": "string",
+							"description": "id of Photo"
+						}
+					]
+				},
+				"sip:spanNumber": {
+					"$ref": "#/definitions/stringOrNil"
+				},
+				"sip:componentNumber": {
+					"$ref": "#/definitions/stringOrNil"
+				},
+				"sip:number": {
+					"$ref": "#/definitions/stringOrNil"
+				},
+				"sip:memo": {
+					"$ref": "#/definitions/stringOrNil"
+				},
+				"sip:targetComponent":{
+					"$ref": "#/definitions/codeType"
+				},
+				"sip:assumedScenario":{
+					"$ref": "#/definitions/codeType"
+				},
+				"sip:otherAssumedScenario":{
+					"$ref": "#/definitions/stringOrNil"
+				},
+				"sip:componentCondition":{
+					"$ref": "#/definitions/codeType"
+				}
+			},
+			"required": [
+				"sip:photo","sip:targetComponent","sip:assumedScenario","sip:componentCondition"
+			]
+		},
+		"sip:DamageFactorOccurrence": {
+			"type": "object",
+			"properties": {
+				"sip:damageFactor": {
+					"$ref": "#/definitions/codeType"
+				},
+				"sip:occurrence": {
+					"$ref": "#/definitions/codeType"
+				}
+			},
+			"required": [
+				"sip:damageFactor","sip:occurrence"
+			]
+		},
+		"sip:DamageFactorAssessment": {
+			"type": "object",
+			"properties": {
+				"sip:targetComponent": {
+					"$ref": "#/definitions/codeType"
+				},
+				"sip:damageFactorOccurrence": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:DamageFactorOccurrence"
+					}
+				},
+				"sip:assumption": {
+					"$ref": "#/definitions/stringOrNil"
+				},
+				"sip:remarks": {
+					"$ref": "#/definitions/stringOrNil"
+				}
+			},
+			"required": [
+				"sip:targetComponent","sip:damageFactorOccurrence"
+			]
+		},		
+		"sip:TechnicalAssessmentResult": {
+			"type": "object",
+			"properties": {
+				"sip:assessmentTarget": {
+					"$ref": "#/definitions/codeType"
+				},
+				"sip:assumedScenario": {
+					"$ref": "#/definitions/codeType"
+				},
+				"sip:otherAssumedScenario": {
+					"$ref": "#/definitions/stringOrNil"
+				},
+				"sip:assumedResult": {
+					"$ref": "#/definitions/codeType"
+				},
+				"sip:photo": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:ConditionPhoto"
+					}
+				}
+			},
+			"required": [
+				"sip:assessmentTarget","sip:assumedScenario","sip:assessmentResult"
+			]
+		},
+		"sip:HealthAssessment": {
+			"type": "object",
+			"properties": {
+				"sip:temporalAttribute": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:TimeType"
+					}
+				},
+				"sip:attribute": {
+					"type": "array",
+					"items": {
+						"anyOf": [
+							{
+								"$ref": "#/definitions/sip:StringAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:CodeAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:IntegerAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:DoubleAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:BooleanAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:UriAttribute"
+							}
+						]
+					}
+				},
+				"sip:definition": {
+					"$ref": "#/definitions/identifier"
+				},
+				"sip:resource": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:Resource"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:Resource"
+						}
+					]
+				},
+				"sip:result": {
+					"$ref": "#/definitions/codeType"
+				},
+				"sip:findings": {
+					"$ref": "#/definitions/stringOrNil"
+				},
+				"sip:process": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:BridgeCheckLog"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:BridgeCheckLog"
+						}
+					]
+				},
+				"sip:damage": {
+					"type": "array",
+					"description": "the IDs of the Damage",
+					"items": {
+						"type": "string"
+					}
+				},
+				"sip:assessmentCategory": {
+					"$ref": "#/definitions/codeType"
+				},
+				"sip:technicalAssessmentResult": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:TechnicalAssessmentResult"
+					}
+				},
+				"sip:structuralHealthAssessment": {
+					"type": "array",
+					"items": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:StructuralHealthAssessment"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:StructuralHealthAssessment"
+						}
+					]
+						}
+				},				
+				"sip:overviewPhoto": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:BridgePhoto"
+					}
+				}
+			},
+			"required": [
+				"sip:assessmentCategory",
+				"sip:technicalAssessmentResult",
+				"sip:structuralHealthAssessment",
+				"sip:overviewPhoto"
+			]
+		},		
+		"sip:StructuralHealthAssessment": {
+			"type": "object",
+			"properties": {
+				"sip:temporalAttribute": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:TimeType"
+					}
+				},
+				"sip:attribute": {
+					"type": "array",
+					"items": {
+						"anyOf": [
+							{
+								"$ref": "#/definitions/sip:StringAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:CodeAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:IntegerAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:DoubleAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:BooleanAttribute"
+							},
+							{
+								"$ref": "#/definitions/sip:UriAttribute"
+							}
+						]
+					}
+				},
+				"sip:definition": {
+					"$ref": "#/definitions/identifier"
+				},
+				"sip:resource": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:Resource"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:Resource"
+						}
+					]
+				},
+				"sip:result": {
+					"$ref": "#/definitions/codeType"
+				},
+				"sip:findings": {
+					"$ref": "#/definitions/stringOrNil"
+				},
+				"sip:process": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:BridgeCheckLog"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:BridgeCheckLog"
+						}
+					]
+				},
+				"sip:damage": {
+					"type": "array",
+					"description": "the IDs of the Damage",
+					"items": {
+						"type": "string"
+					}
+				},
+				"sip:damageFactorAssessment": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:DamageFactorAssessment"
+					}
+				}
+
+			},
+			"required": [
+				"sip:damageFactorAssessment"
+			]
+		},		
 		"sip:ConditionAssessment": {
 			"type": "object",
 			"properties": {
@@ -3007,27 +3354,62 @@
 			"type": "object",
 			"properties": {
 				"sip:name": {
-					"type": "string"
+					"$ref": "#/definitions/codeType"
 				},
 				"sip:value": {
 					"$ref": "#/definitions/codeType"
 				},
+				"sip:temporalAttribute": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:TimeType"
+					}
+				},
 				"sip:definition": {
 					"$ref": "#/definitions/identifier"
+				},
+				"sip:resource": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:Resource"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:Resource"
+						}
+					]
 				}
+				
 			}
 		},
 		"sip:StringAttribute": {
 			"type": "object",
 			"properties": {
 				"sip:name": {
-					"type": "string"
+					"$ref": "#/definitions/codeType"
 				},
 				"sip:value": {
 					"$ref": "#/definitions/stringOrNil"
 				},
+				"sip:temporalAttribute": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:TimeType"
+					}
+				},
 				"sip:definition": {
 					"$ref": "#/definitions/identifier"
+				},
+				"sip:resource": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:Resource"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:Resource"
+						}
+					]
 				}
 			},
 			"required": [
@@ -3039,13 +3421,30 @@
 			"type": "object",
 			"properties": {
 				"sip:name": {
-					"type": "string"
+					"$ref": "#/definitions/codeType"
 				},
 				"sip:value": {
 					"$ref": "#/definitions/numberOrNil"
 				},
+				"sip:temporalAttribute": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:TimeType"
+					}
+				},
 				"sip:definition": {
 					"$ref": "#/definitions/identifier"
+				},
+				"sip:resource": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:Resource"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:Resource"
+						}
+					]
 				}
 			},
 			"required": [
@@ -3057,13 +3456,30 @@
 			"type": "object",
 			"properties": {
 				"sip:name": {
-					"type": "string"
+					"$ref": "#/definitions/codeType"
 				},
 				"sip:value": {
 					"$ref": "#/definitions/numberOrNil"
 				},
+				"sip:temporalAttribute": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:TimeType"
+					}
+				},
 				"sip:definition": {
 					"$ref": "#/definitions/identifier"
+				},
+				"sip:resource": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:Resource"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:Resource"
+						}
+					]
 				}
 			},
 			"required": [
@@ -3075,13 +3491,30 @@
 			"type": "object",
 			"properties": {
 				"sip:name": {
-					"type": "string"
+					"$ref": "#/definitions/codeType"
 				},
 				"sip:value": {
 					"$ref": "#/definitions/booleanOrNil"
 				},
+				"sip:temporalAttribute": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:TimeType"
+					}
+				},
 				"sip:definition": {
 					"$ref": "#/definitions/identifier"
+				},
+				"sip:resource": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:Resource"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:Resource"
+						}
+					]
 				}
 			},
 			"required": [
@@ -3093,13 +3526,30 @@
 			"type": "object",
 			"properties": {
 				"sip:name": {
-					"type": "string"
+					"$ref": "#/definitions/codeType"
 				},
 				"sip:value": {
 					"$ref": "#/definitions/stringOrNil"
 				},
+				"sip:temporalAttribute": {
+					"type": "array",
+					"items": {
+						"$ref": "#/definitions/sip:TimeType"
+					}
+				},
 				"sip:definition": {
 					"$ref": "#/definitions/identifier"
+				},
+				"sip:resource": {
+					"oneOf": [
+						{
+							"$ref": "#/definitions/sip:Resource"
+						},
+						{
+							"type": "string",
+							"description": "the ID of sip:Resource"
+						}
+					]
 				}
 			},
 			"required": [
@@ -4733,7 +5183,7 @@
 				"sip:estimatedConstructionCost"
 			]
 		},
-		"sip:RepairPlanResult": {
+		"sip:RepairDesignResult": {
 			"type": "object",
 			"properties": {
 				"sip:temporalAttribute": {
@@ -4819,7 +5269,7 @@
 				"sip:estimatedConstructionCost"
 			]
 		},
-		"sip:RepairDesignResult": {
+		"sip:RepairPlanResult": {
 			"type": "object",
 			"properties": {
 				"sip:temporalAttribute": {
@@ -5858,7 +6308,7 @@
 								}
 							}
 						},
-						"member": {
+						"sip:member": {
 							"type": "array",
 							"items": {
 								"type": "object",
@@ -6439,7 +6889,7 @@
 								}
 							}
 						},
-						"members": {
+						"sip:member": {
 							"type": "array",
 							"items": {
 								"type": "object",
@@ -6634,7 +7084,7 @@
 								}
 							}
 						},
-						"members": {
+						"sip:member": {
 							"type": "array",
 							"items": {
 								"type": "object",
@@ -6829,7 +7279,7 @@
 								}
 							}
 						},
-						"members": {
+						"sip:member": {
 							"type": "array",
 							"items": {
 								"type": "object",
