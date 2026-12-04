@@ -6233,7 +6233,7 @@
 						"geometry": {
 							"type": "array",
 							"items": {
-								"oneOf": [
+								"anyOf": [
 									{
 										"$ref": "geomprimitives.schema.json#/MultiLineString"
 									},
